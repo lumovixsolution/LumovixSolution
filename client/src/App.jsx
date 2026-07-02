@@ -3,15 +3,21 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Services from './components/Services'
+import Process from './components/Process'
 import Portfolio from './components/Portfolio'
+import Testimonials from './components/Testimonials'
+import FAQ from './components/FAQ'
 import CTA from './components/CTA'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import WhatsAppFloat from './components/WhatsAppFloat'
 import ProjectModal from './components/ProjectModal'
+import ServiceModal from './components/ServiceModal'
 import { scrollToContact } from './data/siteData'
 
 export default function App() {
   const [activeProject, setActiveProject] = useState(null)
+  const [activeService, setActiveService] = useState(null)
   const [contactPrefill, setContactPrefill] = useState(null)
 
   const handleRequestService = useCallback((service) => {
@@ -36,19 +42,28 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Services onRequestService={handleRequestService} />
-        <Portfolio
-          onViewProject={setActiveProject}
-        />
+        <Services onViewService={setActiveService} />
+        <Process />
+        <Portfolio onViewProject={setActiveProject} />
+        <Testimonials />
+        <FAQ />
         <CTA />
         <Contact prefill={contactPrefill} />
       </main>
       <Footer />
 
+      <WhatsAppFloat />
+
       <ProjectModal
         project={activeProject}
         onClose={() => setActiveProject(null)}
         onRequestProject={handleRequestProject}
+      />
+
+      <ServiceModal
+        service={activeService}
+        onClose={() => setActiveService(null)}
+        onRequestService={handleRequestService}
       />
     </div>
   )
