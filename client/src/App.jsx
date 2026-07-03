@@ -5,7 +5,7 @@ import About from './components/About'
 import Services from './components/Services'
 import Process from './components/Process'
 import Portfolio from './components/Portfolio'
-import Testimonials from './components/Testimonials'
+// import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
 import CTA from './components/CTA'
 import Contact from './components/Contact'
@@ -45,7 +45,7 @@ export default function App() {
         <Services onViewService={setActiveService} />
         <Process />
         <Portfolio onViewProject={setActiveProject} />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <FAQ />
         <CTA />
         <Contact prefill={contactPrefill} />

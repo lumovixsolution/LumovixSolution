@@ -111,6 +111,7 @@ export const projects = [
     technologies: ['React', 'Tailwind CSS', 'Framer Motion'],
     features: ['Animated intro', 'RSVP form', 'Event timeline', 'Photo gallery', 'WhatsApp share'],
     demoUrl: null,
+    demoVideo: '/assets/demos/royal-wedding-demo.mp4', // MP4 file හෝ YouTube link
     year: '2025',
   },
   {
@@ -125,6 +126,7 @@ export const projects = [
     technologies: ['React', 'Tailwind CSS', 'CSS Animations'],
     features: ['Countdown timer', 'Venue map', 'Background music', 'Guest message board'],
     demoUrl: null,
+    demoVideo: '/assets/demos/birthday-invite-demo.mp4',
     year: '2025',
   },
   {
@@ -211,7 +213,6 @@ export const processSteps = [
       'We launch your project, provide training if needed, and offer ongoing support to ensure your success.',
   },
 ]
-
 export const testimonials = [
   {
     id: 1,
