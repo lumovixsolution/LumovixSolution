@@ -11,12 +11,12 @@ import CTA from './components/CTA'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
-import ProjectModal from './components/ProjectModal'
 import ServiceModal from './components/ServiceModal'
+import VideoModal from './components/VideoModal'
 import { scrollToContact } from './data/siteData'
 
 export default function App() {
-  const [activeProject, setActiveProject] = useState(null)
+  const [videoProject, setVideoProject] = useState(null)
   const [activeService, setActiveService] = useState(null)
   const [contactPrefill, setContactPrefill] = useState(null)
 
@@ -24,14 +24,6 @@ export default function App() {
     setContactPrefill({
       service: service.id,
       message: `Hi, I'm interested in your ${service.title} service. Please contact me with more details.`,
-    })
-    scrollToContact()
-  }, [])
-
-  const handleRequestProject = useCallback((project) => {
-    setContactPrefill({
-      service: project.serviceId,
-      message: `Hi, I saw your "${project.title}" project and I'd like something similar. Please share details and pricing.`,
     })
     scrollToContact()
   }, [])
@@ -44,7 +36,7 @@ export default function App() {
         <About />
         <Services onViewService={setActiveService} />
         <Process />
-        <Portfolio onViewProject={setActiveProject} />
+        <Portfolio onPlayVideo={setVideoProject} />
         {/* <Testimonials /> */}
         <FAQ />
         <CTA />
@@ -54,16 +46,15 @@ export default function App() {
 
       <WhatsAppFloat />
 
-      <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-        onRequestProject={handleRequestProject}
-      />
-
       <ServiceModal
         service={activeService}
         onClose={() => setActiveService(null)}
         onRequestService={handleRequestService}
+      />
+
+      <VideoModal
+        project={videoProject}
+        onClose={() => setVideoProject(null)}
       />
     </div>
   )
